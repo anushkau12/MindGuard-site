@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindGuard - Your Mental Wellness Companion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Custom Styles */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+        }
+        
+        .main-background {
+             background: linear-gradient(135deg, #fff5be 0%, #a6c1ee 100%);
+        }
+
+        .pastel-gradient-bg {
+            background: linear-gradient(135deg, #fff5be 0%, #a6c1ee 100%);
+        }
+
+        .chat-bubble-bot {
+            background-color: #e0f2f1; /* Mint Green */
+            border-bottom-left-radius: 0;
+        }
+
+        .chat-bubble-user {
+            background-color: #e3f2fd; /* Light Blue */
+            border-bottom-right-radius: 0;
+        }
+
+        .soft-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar {
+            transition: transform 0.3s ease-in-out;
+            transform: translateX(-100%);
+        }
+
+        .sidebar.open {
+            transform: translateX(0);
+        }
+
+        .emoji-btn:disabled {
+            transform: scale(1.1);
+            opacity: 1;
+        }
+
+        .emoji-btn:disabled .ring-2 {
+            display: block;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- App Container -->
+    <div id="app" class="relative min-h-screen w-full">
+
+        <!-- ====================================================== -->
+        <!-- ============== 1. LANDING PAGE SECTION =============== -->
+        <!-- ====================================================== -->
+        <section id="landingPage" class="w-full text-gray-800 pastel-gradient-bg">
+            <!-- Navbar -->
+            <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <!-- Logo -->
+                    <svg width="40" height="40" viewBox="0 0 100 100" class="text-blue-700">
+                        <path fill="currentColor" d="M86.3,46.9c-0.1-2.1-0.4-4.1-0.9-6.2c-2.7-11.1-9.3-20.2-18.1-25.9C56.6,8,43.2,5.6,30.3,10.5 c-12.4,4.7-21.3,15.5-24.2,28.3c-2.8,12.3,1,25.3,10.6,34.4c9.1,8.7,21.5,12.3,33.8,10.3c11.8-1.9,21.9-9.1,27.9-19.1 c2.2-3.8,3.7-7.9,4.4-12.2C83.9,50,85.2,48.2,86.3,46.9z M72.9,64.2c-5,8.2-13.6,13.8-23.5,14.8c-10.1,1-19.8-3.4-26.8-10.7 c-7.4-7.6-10.4-18.1-8.2-28.5c2.3-10.4,9-19,18.4-22.6c10.1-3.8,21.1-1.3,29.1,5.9c7.2,6.4,12.2,15.1,13.7,24.4 C76.2,56.7,75.3,60.6,72.9,64.2z"/>
+                    </svg>
+                    <h1 class="text-2xl font-bold text-gray-800">MindGuard</h1>
+                </div>
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="#why-us" class="hover:text-blue-600">Why Us?</a>
+                    <a href="#features" class="hover:text-blue-600">Features</a>
+                    <a href="#" class="hover:text-blue-600">Contact</a>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <button onclick="showLoginModal(true)" class="px-4 py-2 rounded-md text-gray-800 hover:bg-white/50">Login</button>
+                    <button onclick="showLoginModal(false)" class="px-4 py-2 rounded-md bg-blue-600 text-white font-semibold hover:bg-blue-700 soft-shadow">Sign Up</button>
+                </div>
+            </nav>
+
+            <!-- Hero Section -->
+            <main class="container mx-auto px-6 py-16 md:py-24 text-center">
+                <div class="max-w-3xl mx-auto">
+                    <h2 class="text-3xl md:text-5xl font-bold mb-4">A safe space for your thoughts.</h2>
+                    <p class="text-gray-700 leading-relaxed mb-8">
+                        Life often piles on stress from every direction—exams, relationships, family expectations, or just the constant pressure to keep up. It can feel overwhelming. This space is here for you—to have personalized conversations, express what’s on your mind, and take a moment for yourself.
+                    </p>
+                    <button onclick="showLoginModal(false)" class="bg-blue-600 text-white font-bold py-3 px-8 rounded-full hover:bg-blue-700 transition duration-300 transform hover:scale-105 soft-shadow">Get Started</button>
+                </div>
+            </main>
+
+            <!-- Why Us Section -->
+            <section id="why-us" class="py-16 bg-white/50">
+                 <div class="container mx-auto px-6 text-center">
+                     <h3 class="text-2xl md:text-3xl font-bold mb-4">Our Aim: Your Well-being</h3>
+                     <p class="max-w-3xl mx-auto text-gray-700 leading-relaxed">
+                         Taking care of your mental health isn’t a luxury; it’s the foundation that lets you face challenges and pursue what truly matters without losing yourself in the chaos. Even a few minutes of reflection can make a world of difference. We help you fix and manage your current issues to make you feel better, one conversation at a time.
+                     </p>
+                 </div>
+            </section>
+            
+            <!-- Features Section -->
+            <section id="features" class="py-16">
+                <div class="container mx-auto px-6">
+                    <h3 class="text-2xl md:text-3xl font-bold text-center mb-12">How We Support You</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Feature Card -->
+                        <div class="bg-white/70 p-6 rounded-lg soft-shadow text-center">
+                            <h4 class="font-semibold text-lg mb-2">MindGuard AI</h4>
+                            <p class="text-gray-600">A friendly, personalized AI companion that listens without judgment, based on your unique needs.</p>
+                        </div>
+                        <div class="bg-white/70 p-6 rounded-lg soft-shadow text-center">
+                            <h4 class="font-semibold text-lg mb-2">Confidential Bookings</h4>
+                            <p class="text-gray-600">Securely book appointments with on-campus counselors or mental health professionals.</p>
+                        </div>
+                        <div class="bg-white/70 p-6 rounded-lg soft-shadow text-center">
+                            <h4 class="font-semibold text-lg mb-2">Resource Hub</h4>
+                            <p class="text-gray-600">Access curated videos, relaxation audio, and articles in regional languages.</p>
+                        </div>
+                         <div class="bg-white/70 p-6 rounded-lg soft-shadow text-center">
+                            <h4 class="font-semibold text-lg mb-2">Personalized Quiz</h4>
+                            <p class="text-gray-600">An initial quiz helps our AI understand you better for more empathetic conversations.</p>
+                        </div>
+                        <div class="bg-white/70 p-6 rounded-lg soft-shadow text-center">
+                            <h4 class="font-semibold text-lg mb-2">Peer Support Platform</h4>
+                            <p class="text-gray-600">Connect with fellow students in a safe, moderated community to share experiences.</p>
+                        </div>
+                        <div class="bg-white/70 p-6 rounded-lg soft-shadow text-center">
+                            <h4 class="font-semibold text-lg mb-2">Admin Dashboard</h4>
+                            <p class="text-gray-600">Provides anonymized data analytics for authorities to identify mental health trends.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- ====================================================== -->
+        <!-- ================ 2. MAIN APP SECTION ================= -->
+        <!-- ====================================================== -->
+        <main id="mainApp" class="hidden w-full min-h-screen main-background">
+            <!-- Sidebar -->
+            <aside id="sidebar" class="sidebar fixed top-0 left-0 h-full w-64 bg-white/90 backdrop-blur-sm z-50 p-6 soft-shadow">
+                 <div class="flex items-center space-x-2 mb-8">
+                    <svg width="32" height="32" viewBox="0 0 100 100" class="text-blue-700">
+                        <path fill="currentColor" d="M86.3,46.9c-0.1-2.1-0.4-4.1-0.9-6.2c-2.7-11.1-9.3-20.2-18.1-25.9C56.6,8,43.2,5.6,30.3,10.5 c-12.4,4.7-21.3,15.5-24.2,28.3c-2.8,12.3,1,25.3,10.6,34.4c9.1,8.7,21.5,12.3,33.8,10.3c11.8-1.9,21.9-9.1,27.9-19.1 c2.2-3.8,3.7-7.9,4.4-12.2C83.9,50,85.2,48.2,86.3,46.9z M72.9,64.2c-5,8.2-13.6,13.8-23.5,14.8c-10.1,1-19.8-3.4-26.8-10.7 c-7.4-7.6-10.4-18.1-8.2-28.5c2.3-10.4,9-19,18.4-22.6c10.1-3.8,21.1-1.3,29.1,5.9c7.2,6.4,12.2,15.1,13.7,24.4 C76.2,56.7,75.3,60.6,72.9,64.2z"/>
+                    </svg>
+                    <h1 class="text-xl font-bold text-gray-800">MindGuard</h1>
+                </div>
+                <nav class="flex flex-col space-y-2">
+                    <a href="#" onclick="showScreen('dashboardScreen')" class="flex items-center space-x-3 p-3 rounded-md hover:bg-blue-100">
+                        <span>🏠</span><span>Dashboard</span>
+                    </a>
+                    <a href="#" onclick="showScreen('chatScreen')" class="flex items-center space-x-3 p-3 rounded-md hover:bg-blue-100">
+                        <span>💬</span><span>MindGuard AI</span>
+                    </a>
+                    <a href="#" onclick="showScreen('quizScreen')" class="flex items-center space-x-3 p-3 rounded-md hover:bg-blue-100">
+                        <span>📝</span><span>Personalize AI</span>
+                    </a>
+                    <a href="#" onclick="alert('Prototype: Resource Hub')" class="flex items-center space-x-3 p-3 rounded-md hover:bg-blue-100">
+                        <span>📚</span><span>Resource Hub</span>
+                    </a>
+                     <a href="#" onclick="alert('Prototype: Book Appointment')" class="flex items-center space-x-3 p-3 rounded-md hover:bg-blue-100">
+                        <span>📅</span><span>Book Appointment</span>
+                    </a>
+                    <a href="#" onclick="alert('Prototype: Peer Support')" class="flex items-center space-x-3 p-3 rounded-md hover:bg-blue-100">
+                        <span>👥</span><span>Peer Support</span>
+                    </a>
+                    <a href="#" onclick="showScreen('emergencyScreen')" class="flex items-center space-x-3 p-3 rounded-md bg-red-100 text-red-700 hover:bg-red-200 font-semibold">
+                        <span>🚨</span><span>Emergency Help</span>
+                    </a>
+                </nav>
+                <button onclick="logout()" class="w-full mt-auto bg-gray-200 text-gray-700 py-2 rounded-md hover:bg-gray-300 absolute bottom-6 right-0 left-0 mx-6">Logout</button>
+            </aside>
+
+            <div id="content" class="w-full transition-all duration-300">
+                <!-- Header -->
+                <header class="p-4 bg-white/50 backdrop-blur-sm flex justify-between items-center sticky top-0 z-40">
+                    <button id="menu-toggle" class="p-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" /></svg>
+                    </button>
+                    <h2 id="header-title" class="text-xl font-semibold">Dashboard</h2>
+                </header>
+
+                <div class="p-4 md:p-6">
+                    <!-- Dashboard Screen -->
+                    <div id="dashboardScreen" class="space-y-6">
+                        <h1 class="text-2xl md:text-3xl font-bold">Hello <span id="userName"></span> 👋, how are you today?</h1>
+                        <!-- Daily Check-in -->
+                        <div id="dailyCheckIn" class="bg-white/80 p-6 rounded-lg soft-shadow">
+                            <h3 class="font-semibold text-lg mb-4 text-center">How are you feeling today?</h3>
+                            <div id="emoji-container" class="flex justify-around items-center">
+                                <button onclick="selectMood(this, '😭')" class="emoji-btn relative text-4xl md:text-5xl transform transition hover:scale-110"><div class="ring-2 ring-offset-2 ring-blue-500 rounded-full absolute -inset-1 hidden"></div>😭</button>
+                                <button onclick="selectMood(this, '😔')" class="emoji-btn relative text-4xl md:text-5xl transform transition hover:scale-110"><div class="ring-2 ring-offset-2 ring-blue-500 rounded-full absolute -inset-1 hidden"></div>😔</button>
+                                <button onclick="selectMood(this, '😐')" class="emoji-btn relative text-4xl md:text-5xl transform transition hover:scale-110"><div class="ring-2 ring-offset-2 ring-blue-500 rounded-full absolute -inset-1 hidden"></div>😐</button>
+                                <button onclick="selectMood(this, '🙂')" class="emoji-btn relative text-4xl md:text-5xl transform transition hover:scale-110"><div class="ring-2 ring-offset-2 ring-blue-500 rounded-full absolute -inset-1 hidden"></div>🙂</button>
+                                <button onclick="selectMood(this, '😃')" class="emoji-btn relative text-4xl md:text-5xl transform transition hover:scale-110"><div class="ring-2 ring-offset-2 ring-blue-500 rounded-full absolute -inset-1 hidden"></div>😃</button>
+                            </div>
+                            <p id="checkin-thanks" class="text-center mt-4 font-semibold text-blue-600 hidden">Thank you for sharing!</p>
+                        </div>
+                        <!-- Mood History -->
+                        <div class="bg-white/80 p-6 rounded-lg soft-shadow">
+                             <h3 class="font-semibold text-lg mb-2">Your Mood History</h3>
+                             <p class="text-gray-600 text-sm mb-4">A simple chart showing your mood trends over the last week.</p>
+                             <div class="w-full h-32 bg-gray-200 rounded-md flex items-center justify-center text-gray-500">Graph/Progress Bar Placeholder</div>
+                        </div>
+                         <!-- Quiz Card -->
+                        <div class="bg-white/80 p-6 rounded-lg soft-shadow text-center">
+                             <h3 class="font-semibold text-lg mb-2">Personalize Your Experience</h3>
+                             <p class="text-gray-600 mb-4">Answer a few short questions so MindGuard AI can understand you better and have more helpful conversations.</p>
+                             <button onclick="showScreen('quizScreen')" class="bg-blue-600 text-white font-bold py-2 px-6 rounded-full hover:bg-blue-700">Start Quiz</button>
+                        </div>
+                    </div>
+
+                    <!-- Chat Screen -->
+                    <div id="chatScreen" class="hidden h-[calc(100vh-100px)] flex flex-col">
+                        <div class="flex-grow overflow-y-auto p-4 space-y-4">
+                            <!-- Chat Messages -->
+                             <div class="flex items-end">
+                                <div class="chat-bubble-bot p-3 rounded-lg max-w-xs md:max-w-md">
+                                    <p class="text-sm">Hey <span id="chatUserName"></span>! Thanks for sharing a bit about yourself. I see you're a student dealing with some stress around your studies. I'm here to listen.</p>
+                                </div>
+                            </div>
+                             <div class="flex items-end justify-end">
+                                <div class="chat-bubble-user p-3 rounded-lg max-w-xs md:max-w-md">
+                                    <p class="text-sm">Yeah, it's been a lot lately.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-end">
+                                <div class="chat-bubble-bot p-3 rounded-lg max-w-xs md:max-w-md">
+                                    <p class="text-sm">I can imagine. Sometimes just talking it out helps. What's on your mind right now?</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-4 bg-white/80 border-t border-gray-200">
+                             <div class="flex items-center space-x-2">
+                                <input type="text" placeholder="Type your message..." class="w-full p-3 border rounded-full focus:outline-none focus:ring-2 focus:ring-blue-400">
+                                <button class="p-3 bg-blue-500 text-white rounded-full hover:bg-blue-600">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Quiz Screen -->
+                    <div id="quizScreen" class="hidden">
+                        <div id="quizContainer" class="max-w-lg mx-auto bg-white/80 p-6 rounded-lg soft-shadow">
+                            <!-- Quiz questions will be injected here -->
+                        </div>
+                    </div>
+                    
+                    <!-- Emergency Screen -->
+                    <div id="emergencyScreen" class="hidden space-y-4">
+                        <div class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 rounded-md" role="alert">
+                          <p class="font-bold">Immediate Help</p>
+                          <p>If you are in immediate distress or are having suicidal thoughts, please reach out to these 24/7 helplines. You are not alone.</p>
+                        </div>
+                        <div class="bg-white/80 p-4 rounded-lg soft-shadow">
+                            <h3 class="font-semibold text-lg mb-2">Vandrevala Foundation Helpline</h3>
+                            <p class="text-2xl font-bold text-red-600">1860-2662-345 / 1800-2333-330</p>
+                            <p class="text-gray-600">24/7 mental health helpline.</p>
+                        </div>
+                        <div class="bg-white/80 p-4 rounded-lg soft-shadow">
+                            <h3 class="font-semibold text-lg mb-2">iCall Psychosocial Helpline</h3>
+                            <p class="text-2xl font-bold text-red-600">022-2552-1111</p>
+                             <p class="text-gray-600">(Mon-Sat, 10 AM - 8 PM)</p>
+                        </div>
+                         <div class="bg-white/80 p-4 rounded-lg soft-shadow">
+                            <h3 class="font-semibold text-lg mb-2">AASRA</h3>
+                            <p class="text-2xl font-bold text-red-600">098204-66726</p>
+                             <p class="text-gray-600">24/7 helpline for emotional distress and suicide prevention.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- ====================================================== -->
+        <!-- ================ 3. MODAL SECTION ==================== -->
+        <!-- ====================================================== -->
+        <div id="loginModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+            <div class="bg-white rounded-lg soft-shadow w-full max-w-md relative">
+                <button onclick="hideLoginModal()" class="absolute top-2 right-2 p-2 text-gray-500 hover:text-gray-800">&times;</button>
+                
+                <!-- Modal content -->
+                <div class="p-8">
+                     <!-- Login Form -->
+                    <div id="loginForm">
+                         <h2 class="text-2xl font-bold mb-6 text-center">Welcome Back</h2>
+                         <div class="space-y-4">
+                             <input type="email" placeholder="Email" class="w-full p-3 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400">
+                             <input type="password" placeholder="Password" class="w-full p-3 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400">
+                             <button onclick="login()" class="w-full bg-blue-600 text-white p-3 rounded-md font-semibold hover:bg-blue-700">Login</button>
+                         </div>
+                         <p class="text-center text-sm mt-4">Don't have an account? <a href="#" onclick="toggleForms(false)" class="text-blue-600 hover:underline">Sign Up</a></p>
+                    </div>
+                    
+                    <!-- Signup Form -->
+                    <div id="signupForm" class="hidden">
+                        <h2 class="text-2xl font-bold mb-6 text-center">Create Your Account</h2>
+                        <div class="space-y-4">
+                             <input id="signupName" type="text" placeholder="Your Name" class="w-full p-3 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400">
+                             <input type="number" placeholder="Age" class="w-full p-3 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400">
+                             <select class="w-full p-3 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400">
+                                 <option>English</option>
+                                 <option>हिन्दी (Hindi)</option>
+                                 <option>বাংলা (Bengali)</option>
+                                 <option>தமிழ் (Tamil)</option>
+                                 <option>తెలుగు (Telugu)</option>
+                                 <option>मराठी (Marathi)</option>
+                             </select>
+                             <button onclick="login()" class="w-full bg-blue-600 text-white p-3 rounded-md font-semibold hover:bg-blue-700">Create Account</button>
+                        </div>
+                        <p class="text-center text-sm mt-4">Already have an account? <a href="#" onclick="toggleForms(true)" class="text-blue-600 hover:underline">Login</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const landingPage = document.getElementById('landingPage');
+        const mainApp = document.getElementById('mainApp');
+        const loginModal = document.getElementById('loginModal');
+        const loginForm = document.getElementById('loginForm');
+        const signupForm = document.getElementById('signupForm');
+        const signupNameInput = document.getElementById('signupName');
+        const userNameSpan = document.getElementById('userName');
+        const chatUserNameSpan = document.getElementById('chatUserName');
+        const sidebar = document.getElementById('sidebar');
+        const menuToggle = document.getElementById('menu-toggle');
+        const content = document.getElementById('content');
+        const headerTitle = document.getElementById('header-title');
+
+        // App state
+        let user = { name: 'Friend' };
+        
+        // ======================= MODAL & FORMS =======================
+        function showLoginModal(isLogin) {
+            loginModal.classList.remove('hidden');
+            toggleForms(isLogin);
+        }
+
+        function hideLoginModal() {
+            loginModal.classList.add('hidden');
+        }
+
+        function toggleForms(isLogin) {
+            if (isLogin) {
+                loginForm.classList.remove('hidden');
+                signupForm.classList.add('hidden');
+            } else {
+                loginForm.classList.add('hidden');
+                signupForm.classList.remove('hidden');
+            }
+        }
+
+        function login() {
+            const name = signupNameInput.value.trim();
+            user.name = name ? name.split(' ')[0] : 'Friend';
+            userNameSpan.textContent = user.name;
+            chatUserNameSpan.textContent = user.name;
+            
+            landingPage.classList.add('hidden');
+            mainApp.classList.remove('hidden');
+            hideLoginModal();
+            showScreen('dashboardScreen');
+        }
+
+        function logout() {
+            landingPage.classList.remove('hidden');
+            mainApp.classList.add('hidden');
+            user = { name: 'Friend' };
+        }
+
+        // ======================= APP NAVIGATION ======================
+        const screens = ['dashboardScreen', 'chatScreen', 'quizScreen', 'emergencyScreen'];
+        
+        function showScreen(screenId) {
+            screens.forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(screenId).classList.remove('hidden');
+            
+            // Update header title
+            let title = screenId.replace('Screen', '').replace(/([A-Z])/g, ' $1');
+            title = title.charAt(0).toUpperCase() + title.slice(1);
+            headerTitle.textContent = title;
+            
+            if (screenId === 'quizScreen') {
+                startQuiz();
+            }
+
+            // Close sidebar on navigation in mobile view
+            if (window.innerWidth < 768) {
+                sidebar.classList.remove('open');
+                content.style.marginLeft = '0';
+            }
+        }
+        
+        // ======================= SIDEBAR =======================
+        menuToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+            if (window.innerWidth >= 768) { // Desktop
+                if (sidebar.classList.contains('open')) {
+                    content.style.marginLeft = '16rem'; // 256px
+                } else {
+                    content.style.marginLeft = '0';
+                }
+            }
+        });
+        
+        // Adjust sidebar on resize
+        window.addEventListener('resize', () => {
+             if (window.innerWidth >= 768) {
+                sidebar.classList.add('open');
+                content.style.marginLeft = '16rem';
+             } else {
+                sidebar.classList.remove('open');
+                content.style.marginLeft = '0';
+             }
+        });
+        
+        // Initial check
+        if (window.innerWidth >= 768) {
+            sidebar.classList.add('open');
+            content.style.marginLeft = '16rem';
+        }
+
+        // ======================= DASHBOARD FEATURES =======================
+        function selectMood(element, mood) {
+            const container = document.getElementById('emoji-container');
+            const thanksMsg = document.getElementById('checkin-thanks');
+            
+            // Disable all buttons
+            container.querySelectorAll('button').forEach(btn => {
+                btn.disabled = true;
+                btn.classList.add('opacity-50');
+            });
+            
+            // Highlight selected
+            element.classList.remove('opacity-50');
+            
+            thanksMsg.classList.remove('hidden');
+            console.log(`Mood selected: ${mood}`);
+        }
+        
+        // ======================= QUIZ LOGIC =======================
+        const quizQuestions = [
+            {
+                question: "What are you currently focusing on in life?",
+                options: ["Student", "Working Professional", "Looking for work", "Other"]
+            },
+            {
+                question: "How many people are in your immediate family?",
+                 options: ["Just me", "2-3", "4-5", "6+"]
+            },
+            {
+                question: "What's been the biggest source of stress for you lately regarding your studies?",
+                type: "text",
+                placeholder: "e.g., exam pressure, difficult subjects..."
+            }
+        ];
+        
+        let currentQuestionIndex = 0;
+        
+        function startQuiz() {
+            currentQuestionIndex = 0;
+            displayQuizQuestion();
+        }
+        
+        function displayQuizQuestion() {
+            const quizContainer = document.getElementById('quizContainer');
+            if (currentQuestionIndex < quizQuestions.length) {
+                const q = quizQuestions[currentQuestionIndex];
+                let content = `<h3 class="font-bold text-xl mb-4">${q.question}</h3>`;
+                
+                if (q.type === 'text') {
+                     content += `<textarea class="w-full p-3 border rounded-md" rows="3" placeholder="${q.placeholder}"></textarea>
+                                 <button onclick="nextQuestion()" class="mt-4 w-full bg-blue-600 text-white p-3 rounded-md font-semibold">Next</button>`;
+                } else {
+                    content += `<div class="space-y-2">`;
+                    q.options.forEach(opt => {
+                        content += `<button onclick="nextQuestion()" class="block w-full text-left p-3 border rounded-md hover:bg-blue-100">${opt}</button>`;
+                    });
+                    content += `</div>`;
+                }
+                quizContainer.innerHTML = content;
+            } else {
+                // Quiz finished
+                quizContainer.innerHTML = `<h3 class="font-bold text-xl mb-4 text-center">Thank you!</h3>
+                                         <p class="text-center mb-4">Your AI is now personalized. Let's start chatting!</p>
+                                         <button onclick="showScreen('chatScreen')" class="w-full bg-blue-600 text-white p-3 rounded-md font-semibold">Go to Chat</button>`;
+            }
+        }
+        
+        function nextQuestion() {
+            currentQuestionIndex++;
+            displayQuizQuestion();
+        }
+
+    </script>
+
+</body>
+</html>
+
+
+
